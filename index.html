@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Arab Tili Test Trenajyori — 100 ta test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #10b981;
+      --accent-text: #065f46;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #f43f5e;
+      --danger-text: #9f1239;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #f59e0b;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-alt: #1c1c21;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: #059669;
+      --accent-text: #6ee7b7;
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: #e11d48;
+      --danger-text: #fda4af;
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: #d97706;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    /* Crystal-clear Arabic typography with generous line-height for harakatlar */
+    .ar {
+      font-family: 'Noto Naskh Arabic', 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.32rem;
+      line-height: 1.95;
+      font-weight: 600;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    @media (min-width: 640px) {
+      .ar {
+        font-size: 1.42rem;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) {
+      .icon-btn:hover {
+        background: var(--surface-alt);
+      }
+    }
+
+    /* Settings Drawer */
+    .drawer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 14px 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 12px;
+    }
+
+    .drawer.hidden {
+      display: none;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .drawer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .select-box {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Layout */
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Compact Live Stats Strip */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .live-counters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .stat-ok { color: var(--accent); }
+    .stat-err { color: var(--danger); }
+    .stat-rem { color: var(--text-muted); }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 1%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 28px 28px;
+      }
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .q-status {
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0 0 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.995);
+    }
+
+    @media (hover: hover) {
+      .opt-btn:hover:not(.locked) {
+        border-color: var(--border-strong);
+      }
+    }
+
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .opt-body {
+      flex: 1;
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .opt-mark {
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Option States */
+    .opt-btn.selected-exam {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+    .opt-btn.selected-exam .opt-letter {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #fff;
+    }
+
+    .opt-btn.correct {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback Box */
+    .feedback {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      border: 1px solid transparent;
+    }
+
+    .feedback.hidden {
+      display: none;
+    }
+
+    .feedback.ok {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .feedback.err {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Bottom Navigation */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .nav-row.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 170px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .nav-btn.primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .nav-btn.finish {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      max-width: 210px;
+    }
+
+    .nav-btn.hidden {
+      display: none;
+    }
+
+    /* Collapsible Question Map */
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .map-panel.hidden {
+      display: none;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .map-header h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    @media (min-width: 540px) {
+      .map-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .map-cell {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-cell.ok {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .map-cell.err {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .map-cell.ans {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #fff;
+    }
+
+    .map-cell.current {
+      outline: 2.5px solid var(--text);
+      outline-offset: 1px;
+    }
+
+    /* Exam Summary */
+    .summary-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .summary-header h2 {
+      margin: 8px 0 4px;
+      font-size: 1.4rem;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+    }
+
+    .stat-box span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-item {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .modal-box p {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 4px 0 8px;
+    }
+
+    @media (max-width: 639px) {
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">ع</div>
+        <div class="brand-text">
+          <h1>Arab Tili Test Trenajyori</h1>
+          <p>100 ta test • Barcha darajalar</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="toggleMapBtn" type="button" class="icon-btn" title="Savollar xaritasi">
+          <span>Xarita</span>
+        </button>
+        <button id="toggleSettingsBtn" type="button" class="icon-btn" title="Sozlamalar" aria-label="Sozlamalar">
+          ⚙️
+        </button>
+        <button id="themeBtn" type="button" class="icon-btn" title="Mavzu" aria-label="Mavzuni o‘zgartirish">
+          🌙
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Settings Panel -->
+    <div id="settingsDrawer" class="drawer hidden">
+      <div class="drawer-grid">
+        <div>
+          <span class="field-label">Rejim</span>
+          <div class="segmented">
+            <button id="modePracticeBtn" type="button" class="active">Mashq rejimi</button>
+            <button id="modeExamBtn" type="button">Imtihon rejimi</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="rangeSelect" class="field-label">Savollar diapazoni</label>
+          <select id="rangeSelect" class="select-box">
+            <option value="all">Barchasi (1–100)</option>
+            <option value="1-25">1–25 savollar</option>
+            <option value="26-50">26–50 savollar</option>
+            <option value="51-75">51–75 savollar</option>
+            <option value="76-100">76–100 savollar</option>
+            <option value="mistakes">Xatolar (0)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggles-row">
+        <div class="toggle-group">
+          <label class="check-label">
+            <input id="shuffleQuestionsChk" type="checkbox" />
+            <span>Savollarni aralashtirish</span>
+          </label>
+          <label class="check-label">
+            <input id="shuffleOptionsChk" type="checkbox" />
+            <span>Variantlarni aralashtirish</span>
+          </label>
+          <label class="check-label">
+            <input id="autoNextChk" type="checkbox" />
+            <span>To‘g‘ri javobda keyingisiga o‘tish</span>
+          </label>
+        </div>
+
+        <button id="openResetModalBtn" type="button" class="reset-btn">
+          Natijalarni tozalash
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Compact Live Stats Strip -->
+    <div class="stats-bar">
+      <div class="badges">
+        <span id="modeBadge" class="badge accent">Mashq rejimi</span>
+        <span id="rangeBadge" class="badge">Barchasi (1–100)</span>
+        <span id="stepBadge" class="badge">1 / 100</span>
+      </div>
+
+      <div class="live-counters">
+        <span class="stat-ok" id="statCorrect">To‘g‘ri: 0</span>
+        <span class="stat-err" id="statWrong">Xato: 0</span>
+        <span class="stat-rem" id="statRemaining">Qoldi: 100</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Map -->
+    <section id="mapPanel" class="map-panel hidden" aria-label="Savollar xaritasi">
+      <div class="map-header">
+        <h3>Savollar xaritasi (1–100)</h3>
+        <button id="closeMapBtn" type="button" class="icon-btn" style="min-height:30px;padding:0 8px;">✕</button>
+      </div>
+      <div class="map-legend">
+        <span><i class="legend-dot" style="background:var(--accent)"></i>To‘g‘ri</span>
+        <span><i class="legend-dot" style="background:var(--danger)"></i>Xato</span>
+        <span><i class="legend-dot" style="background:var(--warn)"></i>Belgilangan</span>
+        <span><i class="legend-dot" style="background:var(--surface-alt);border:1px solid var(--border)"></i>Javobsiz</span>
+      </div>
+      <div id="mapGrid" class="map-grid"></div>
+    </section>
+
+    <!-- Empty Mistakes Card -->
+    <section id="emptyCard" class="card hidden" style="text-align:center;">
+      <h2 style="margin:0 0 8px;">Xato qilingan savollar yo‘q</h2>
+      <p style="margin:0 0 18px;color:var(--text-muted);font-size:0.9rem;">
+        Hozircha birorta savolda xato qilinmagan. Barcha savollar ro‘yxatiga qaytishingiz mumkin.
+      </p>
+      <button id="backAllBtn" type="button" class="nav-btn finish" style="margin:0 auto;">
+        Barchasiga qaytish (1–100)
+      </button>
+    </section>
+
+    <!-- Exam Summary Card -->
+    <section id="summaryCard" class="card hidden">
+      <div class="summary-header">
+        <span class="badge accent">Imtihon natijasi</span>
+        <h2 id="summaryTitle">0 / 100 (0%)</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Umumiy ko‘rsatkichlar tahlili</p>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-box">
+          <strong class="stat-ok" id="sumOk">0</strong>
+          <span>To‘g‘ri</span>
+        </div>
+        <div class="stat-box">
+          <strong class="stat-err" id="sumErr">0</strong>
+          <span>Xato</span>
+        </div>
+        <div class="stat-box">
+          <strong id="sumSkip">0</strong>
+          <span>Belgilanmagan</span>
+        </div>
+      </div>
+
+      <div class="summary-actions">
+        <button id="reviewExamBtn" type="button" class="nav-btn primary">Javoblarni ko‘rish</button>
+        <button id="restartExamBtn" type="button" class="nav-btn finish">Qayta topshirish</button>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="questionCard" class="card">
+      <div class="q-meta">
+        <span id="qNumBadge" class="q-num">1-savol</span>
+        <span id="qStatusText" class="q-status"></span>
+      </div>
+
+      <h2 id="qTitle" class="q-title"></h2>
+
+      <div id="optionsContainer" class="options" role="radiogroup"></div>
+
+      <div id="feedbackBox" class="feedback hidden"></div>
+    </section>
+
+    <!-- Bottom Touch-Friendly Navigation -->
+    <nav id="navRow" class="nav-row">
+      <button id="prevBtn" type="button" class="nav-btn">← Oldingi</button>
+      <button id="finishExamBtn" type="button" class="nav-btn finish hidden">Imtihonni yakunlash</button>
+      <button id="nextBtn" type="button" class="nav-btn primary">Keyingi →</button>
+    </nav>
+
+    <div class="kbd-hint">
+      Klaviatura: <strong>1 / 2 / 3</strong> (yoki <strong>А / Б / В</strong>) — javob tanlash, <strong>← / →</strong> — oldingi/keyingi savol
+    </div>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Natijalarni tozalash</h3>
+      <p>Barcha belgilangan javoblar va statistika o‘chiriladi. Davom etasizmi?</p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" type="button" class="icon-btn">Bekor qilish</button>
+        <button id="confirmResetBtn" type="button" class="reset-btn">Ha, tozalash</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Exact 100 questions and verified answers from arab_tili_javoblari_bilan.txt
+      var QUESTIONS = [
+        { id: 1, q: "«Бор, топилади» араб тилида нима бўлади?", opts: ["رُكُوبٌ", "قِيَامٌ", "يُوجَدُ"], ans: 2 },
+        { id: 2, q: "«شَرِبْتُ اللَّبَنَ» ўзбекчада қандай бўлади?", opts: ["Сутни ичдинг", "Сутни ичдим", "Сутни ичаман"], ans: 1 },
+        { id: 3, q: "«Эй онажоним, чизғичим қаерда» араб тилида қандай бўлади?", opts: ["أَيْنَ مِحْبَرَتُكَ يَا أُمِّي؟", "أَيْنَ مِصْطَرَتِي يَا أُمِّي؟", "أَيْنَ مِسْطَرَتِي يَا أُمِّي؟"], ans: 2 },
+        { id: 4, q: "Хато келтирилган гапни топинг.", opts: ["اَلْهِرُّ يَشْرَبُ اللَّبَنَ", "نَظَرَ التِّلْمِيذَ مِنَ الشُّبَّاكِ", "خُذْ هَذَا الْقَلَمَ يَا أَخِي"], ans: 1 },
+        { id: 5, q: "«Сенинг онанг?» араб тилида нима бўлади?", opts: ["أُمُّكُمْ", "أُمِّي", "أُمُّكَ"], ans: 2 },
+        { id: 6, q: "«خُذْ سَاعَتَكَ» – ўзбекчада нима бўлади?", opts: ["Соатингни ол", "Соатингни келтир", "Соатимни бер"], ans: 0 },
+        { id: 7, q: "Хато келтирилган гапни топинг.", opts: ["فَرَسِي يَرْكُضُ", "اَلتِّلْمِيذُ يَقْرَأُ دَرْسَهُ", "خُذْ هَذَا الْقَلَمِ يَا أَخِي"], ans: 2 },
+        { id: 8, q: "Ушбу гапни таржимасини топинг أَنَا أَدْخُلُ فَصْلِي", opts: ["Сен синфингга киряпсан.", "Мен синфимга киряпман.", "Мен синфга кирдим."], ans: 1 },
+        { id: 9, q: "«Очасизлар (м.з)» араб тилида нима бўлади?", opts: ["تَفْتَحُ", "تَفْتَخُونَ", "تَفْتَحُونَ"], ans: 2 },
+        { id: 10, q: "Ушбу сўзнинг кўплиги «بَابٌ»", opts: ["أَبْوَبٌ", "بَوَّابٌ", "أَبْوَابٌ"], ans: 2 },
+        { id: 11, q: "«Ўқувчи ховли орқасидан уйга кирмоқда». Араб тилида қандай бўлади?", opts: ["اَلتِّلْمِيذَ يَدْخُلُ الْبَيْتَ خَلْفَ الدَّارِ", "اَلتِّلْمِيذُ يَدْخُلُ الْبَيْتَ مِنْ وَرَاءَ الدَّارِ", "اَلتِّلْمِيذُ يَدْخُلُ الْبَيْتَ مِنْ وَرَاءِ الدَّارِ"], ans: 2 },
+        { id: 12, q: "«9,10, 11-дарслар» араб тилида қандай бўлади?", opts: ["اَلدَّرْسُ التَّاسِعُ ، اَلدَّرْسُ الْعَاشِرُ ، اَلدَّرْسُ الْوَاحِدَ عَشَرَ", "اَلدَّرْسُ التَّاسِعُ ، اَلدَّرْسُ الْعَاشِرُ ، اَلدَّرْسُ الْحَادِي عَشَرَ", "اَلدَّرْسُ التَّاسِعُ ، اَلدَّرْسُ الْعَاشِرُ ، اَلدَّرْسُ الثَّانِيَ عَشَرَ"], ans: 1 },
+        { id: 13, q: "Эй Саид, дарсдан кейин копток билан ўйна - Арабчада қандай бўлади?", opts: ["اِلْعَبْ بَعْدَ الدَّرْسَ بِالْكُرَةِ يَا سَعِيدُ", "اِلْعَبْ بَعْدَ الدَّرْسِ بِالْكُرَةِ يَا سَعِيدُ", "اِلْعَبْ بَعْدَ الدَّرْسِ بِالْكُرَةِ يَا سَعِيدٌ"], ans: 1 },
+        { id: 14, q: "«Сузяпти» арабчада қандай бўлади?", opts: ["سَبَحَ", "يَسْبَحُ", "اِسْبَحْ"], ans: 1 },
+        { id: 15, q: "Хато тузилган гапни топинг.", opts: ["أَنَا أَفْهَمُ الدَّرْسَ", "أَنَا أَسْبَحِ فِي الْمَاءِ", "أَنْتَ تَسْبَحُ فِي المَاءِ"], ans: 1 },
+        { id: 16, q: "Қуйидаги гаплардан биттаси тўғри.", opts: ["قُمْ وَاقْرَأِ الدَّرْسَ", "قُمْ وَاقْرَأَ الدَّرْسَ", "قُمْ وَاقْرَأِ الدَّرْسُ"], ans: 0 },
+        { id: 17, q: "Дарсни ёдла - Арабчада қандай бўлади?", opts: ["اِحْفَظِ الدِّرْسَ", "اِحْفَظِ الدَّرْسُ", "اِحْفَظِ الدَّرْسَ"], ans: 2 },
+        { id: 18, q: "«Сув иситгич» арабчада қандай бўлади?", opts: ["سَخَّانَةُ الْمَاءَ", "سَخَّانَةُ الْمَاءِ", "مِصْبَاحٌ"], ans: 1 },
+        { id: 19, q: "Хато тузилган гапни топинг.", opts: ["اِقْرَأِ الدَّرْسَ", "اِفْهَمَ الدَّرْسَ", "اُكْتُبِ الدَّرْسَ"], ans: 1 },
+        { id: 20, q: "«Гўштлар» араб тилида нима бўлади?", opts: ["لُحُومٌ", "لُحُمٌ", "لِحُومٌ"], ans: 0 },
+        { id: 21, q: "«Бу ерда?» араб тилида нима бўлади?", opts: ["هُنَاكَ", "هُنَالِكَ", "هُنَا"], ans: 2 },
+        { id: 22, q: "«مِمْحَاةُ التِّلْمِيذِ» – ўзбекчада нима бўлади?", opts: ["Ўқувчининг ўчирғичи", "Ўқувчининг дўска латтаси", "Ўқитувчининг партаси"], ans: 0 },
+        { id: 23, q: "Ушбу مُعَلِّمٌ ، مُدَرِّسٌ ، أسْتَاذٌ сўзларининг орасида фарқ бўлиши мумкинми?", opts: ["Йўқ", "Ҳа", "Ҳаммаси тўғри"], ans: 1 },
+        { id: 24, q: "«Синфда дарсни ўқияпти» гапини арабчасини топинг.", opts: ["يَقْرَأُ الدَّرْسَ فِي الْبَيْتِ", "يَكْتُبُ الدَّرْسَ فِي الْفَصْلِ", "يَقْرَأُ الدَّرْسَ فِي الْفَصْلِ"], ans: 2 },
+        { id: 25, q: "«Овқат» араб тилида нима бўлади?", opts: ["طَعَمٌ", "مِقْلَمَةٌ", "طَعَامٌ"], ans: 2 },
+        { id: 26, q: "Эй Маҳмуд, чизғични бер - Арабчада қандай бўлади?", opts: ["هَاتِ الْمِسْطَرَةَ يَا مَحْمُودٌ", "هَاتِ المِسْطَرَةِ يَا مَحْمُودُ", "هَاتِ الْمِسْطَرَةَ يَا مَحْمُودُ"], ans: 2 },
+        { id: 27, q: "«اِقْرَأْ هُنَا» – ўзбекчада нима бўлади?", opts: ["Бу ерда ўқи", "Бу ерда ёз", "Ўқитувчининг партаси"], ans: 0 },
+        { id: 28, q: "Ушбу гапни таржимаси ни топинг كُلِ الْخُبْزَ يَا سَلِيمُ", opts: ["Эй Саид, нонни егин.", "Эй Салим, нонни егин.", "Эй Салим, нонни кес."], ans: 1 },
+        { id: 29, q: "«Бармоқлар» араб тилида нима бўлади?", opts: ["يَدٌ", "إِصْبَعٌ", "أَصَابِعُ"], ans: 2 },
+        { id: 30, q: "Бу оғиз? - арабчада қандай бўлади?", opts: ["هَذَا فَمٌ", "هَذِهِ مِسْطَرَةٌ", "هَذَا أَنْفٌ"], ans: 0 },
+        { id: 31, q: "«مِمْحَاةُ التِّلْمِيذِ» – ўзбекчада нима бўлади?", opts: ["Ўқувчининг ўчирғичи", "Ўқувчининг дўска латтаси", "Ўқитувчининг партаси"], ans: 0 },
+        { id: 32, q: "Ушбу مُعَلِّمٌ ، مُدَرِّسٌ ، أسْتَاذٌ сўзлариниг орасида фарқ бўлиши мумкинми?", opts: ["Йўқ", "Ҳа", "Ҳаммаси тўғри"], ans: 1 },
+        { id: 33, q: "Хонага кир? - Арабчада қандай бўлади?", opts: ["أُخْرِجْ مِنَ الْفَصْلِ", "دَخَلَ الْفَصْلَ", "اُدْخُلِ الْغُرْفَةَ"], ans: 2 },
+        { id: 34, q: "“Салим дарсни ўқияпти? – арабчада қандай бўлади?", opts: ["سَلِيْمٌ تَقْرَأُ الدَّرْسَ", "سَلِيْمٌ يَقْرَأُ الدَّرْسَ", "سَلِيمٌ يَقْرَأُ الدَّرْسِ"], ans: 1 },
+        { id: 35, q: "«Бу нима?- Соат». Араб тилида қандай бўлади?", opts: ["مَنْ هَذَا؟ - سَاعَةٌ", "مَا هَذِهِ؟ - سَاعَةٌ", "Ҳаммаси тўғри"], ans: 1 },
+        { id: 36, q: "Ушбу гапни таржимасини топинг أيْنَ الْمِمْسَحَةُ", opts: ["Босма қоғоз қаерда?", "Доска латта қаерда?", "Ўқувчи қаерда?"], ans: 1 },
+        { id: 37, q: "Дафтар қаерда? - Арабчада қандай бўлади?", opts: ["أَيْنَ السَّبُّورَةُ؟", "أَيْنَ الْمِحْبَرَةُ", "أين الدفترُ"], ans: 2 },
+        { id: 38, q: "«قَلَمُ الرَّصَاصِ» – ўзбекчада нима бўлади?", opts: ["Қўрғошинли қалам", "Шарикли ручка", "Сиёҳли перо"], ans: 0 },
+        { id: 39, q: "Ушбу гапнинг маъноси. “بَعَثَ الْوَلَدُ إِلَى وَالِدِهِ بِكِتَابٍ”", opts: ["Бола отасига китоб юборди", "Бола отасига хат жўнатди", "Ота боласига хат жўнатди"], ans: 0 },
+        { id: 40, q: "Ушбу гапни таржимасини топинг. «Шарикли ручка қаерда?»", opts: ["أيْنَ قَلَمَ الْحِبْرِ", "أيْنَ قَلَمُ الْحِبْرَ", "أيْنَ قَلَمُ الْحِبْرِ"], ans: 2 },
+        { id: 41, q: "Хўроз қичқиряпти - Арабчада қандай бўлади?", opts: ["يَصِيحُ الدِّيكَ", "صَاحَ الدِّيكُ", "اَلدِّيكُ يَصِيحُ"], ans: 2 },
+        { id: 42, q: "«غُرْفَةٌ - حُجْرَةٌ» – ушбу сўзларнинг орасида фарқи борми?", opts: ["Бор", "Йўқ", "Билмайман"], ans: 0 },
+        { id: 43, q: "«3, 4, 6-дарс» араб тилида қандай бўлади?", opts: ["اَلدَّرْسُ الثَّالِثُ ، اَلدَّرْسُ الرَّابِعُ ، اَلدَّرْسُ السَّادِسَ", "اَلدَّرْسُ الثَّانِي، اَلدَّرْسُ الرَّابِعُ ، اَلدَّرْسُ السَّادِسُ", "اَلدَّرْسُ الثَّالِثُ ، اَلدَّرْسُ الرَّابِعُ ، اَلدَّرْسُ السَّادِسُ"], ans: 2 },
+        { id: 44, q: "Хато тузилган гапни топинг.", opts: ["أَنَا أَفْهَمُ الدَّرْسَ", "أَنَا يَحْفَظُ الدَّرْسَ", "أَنْتَ تَجْلِسُ"], ans: 1 },
+        { id: 45, q: "Қуйидаги гаплардан биттаси тўғри.", opts: ["كُلِ الْخُبْزَ", "كُلِ الْخُبْزًا", "اِشْرَبِ الْقَهْوَةً بِالسُّكَّرِ"], ans: 0 },
+        { id: 46, q: "«Жим турмоқ» араб тилида нима бўлади?", opts: ["سَكَتَ", "رُكُوبٌ", "سُكُوتٌ"], ans: 2 },
+        { id: 47, q: "Бир пиёла чой ичдим - Арабчада қандай бўлади?", opts: ["شَرِبْتُ فِنْجَانًا قَهْوَةً", "شَرِبْتُ فِنْجَانًا شَايًا", "شَرِبْتُ فِنْجَانًا شَايٌ"], ans: 1 },
+        { id: 48, q: "«لِمَ خَرَجْتَ مِنَ الْفَصْلِ؟» – ўзбекчада нима бўлади?", opts: ["Нега синфдан чиқдинг?", "Нега хонадан чиқдинг?", "Нега синга кирдинг?"], ans: 0 },
+        { id: 49, q: "Хато келтирилган гапни топинг.", opts: ["يَا وَلَدُ هَاتِ الشَّوْكَةَ", "سَلِيمٌ يَأْكُلُ الطَّعَامَ بِالْمِلْعَقَةَ", "رَكِبْتُ حِمَارِي فَذَهَبْتُ إِلَى أَخِي"], ans: 1 },
+        { id: 50, q: "«Акамга хат ёздик» гапини маъносини топинг.", opts: ["كَتِبْتُ الْمَكْتُوبَ إِلَى أَخِي", "كَتَبْنَ الْمَكْتُوبَ إِلَى أَخِي", "كَتَبْنَا الْمَكْتُوبَ إِلَى أَخِي"], ans: 2 },
+        { id: 51, q: "Ушбу гапни таржимасини топинг مُحَمَّدٌ يَبْكِي فِي الْبَيْتِ", opts: ["Маҳмуд уйда йиғлаяпти.", "Муҳаммад уйда йиғлаяпти.", "Муҳаммад уйда йиғлади."], ans: 1 },
+        { id: 52, q: "«Эй укам, жим бўл» араб тилида нима бўлади?", opts: ["اُسْكُتْ يَا أَخِي", "اُسْكُتْ يَا أَخِ", "اِضْحَكْ يَا أَخِي"], ans: 0 },
+        { id: 53, q: "«Қадаҳ» араб тилида нима бўлади?", opts: ["قَدَحٌ", "أَقْدَاحٌ", "هَاتِ؟"], ans: 0 },
+        { id: 54, q: "Ушбу гапнинг маъноси. “هَاتِ الْمِمْلَحَةَ يَا بِنْتِي", opts: ["Эй ўғлим, туздонни келтир.", "Эй қизим, туздонни келтир.", "Эй қизим, туздонни ол."], ans: 1 },
+        { id: 55, q: "Ушбу гапни таржимасини топинг: ذَهَبْتُ إِلَى الْغَابَةِ", opts: ["Ўрмонга кетди.", "Ўрмонга кетдим.", "Ўрмонга кетдинг."], ans: 1 },
+        { id: 56, q: "«Фарид ўқитувчисининг олдида китобини ўқияпти» - арабчада қандай бўлади?", opts: ["ِفَرِيدٌ يَقْرَأُ دَرْسَهُ أَمَامَ مُعَلِّمِهِ", "فَرِيدٌ يَقْرَأُ كِتَابَهُ أَمَامَ مُعَلِّمِهِ", "فَرِيدٌ يَقْرَأُ كِتَابَهُ أَمَامَ مُعَلِّمَهُ"], ans: 1 },
+        { id: 57, q: "«Кўп чанқадим, кейин бир қадаҳ сув ичдим». - Арабчада қандай бўлади?", opts: ["عَطِشْتَ كَثِيرًا فَشَرِبْتَ قَدَحًا مَاء", "عَطِشْتُ كَثِيرًا فَشَرِبْتُ قَدَحًا مَاءًا", "عَطِشْتُ كَثِيرًا فَشَرِبْتُ قَدَحًا مَاءً"], ans: 2 },
+        { id: 58, q: "«Булар менинг қизларим» араб тилида нима бўлади?", opts: ["هَوُلاَءِ بَنَاتِي", "هَؤُلاَءِ بَنَاتَيِ", "هَؤُلاَءِ بَنَاتِي"], ans: 2 },
+        { id: 59, q: "«Эй болалар, деразаларни очинглар!» арабчада қандай бўлади?", opts: ["اِفْتَحُوا الشَّبَابِكَ أَيُّهَا الأَوْلَادُ", "اِفْتَحُوا الشَّبَابِيكَ أَيُّهَا الأَوْلَادُ", "اِفْتَحُوا الشَّبَابِيكَ أَيُّهَا الأَوْلَادَ"], ans: 1 },
+        { id: 60, q: "«Оналарингизга итоат қилинглар, эй ўқувчилар» – арабчада нима бўлади?", opts: ["أَطِيعُوا أُمَّهَاتَكُمْ أَيُّهَا التَّلامِذَةُ", "أَطِيعُوا أُمَّهَاتِكُمْ أَيُّهَا التَّلامِذَةُ", "أَطِعُوا أُمَّهَاتَكُمْ أَيُّهَا التَّلامِذَةُ"], ans: 1 },
+        { id: 61, q: "«5,6, 8-дарслар» араб тилида қандай бўлади?", opts: ["اَلدَّرْسُ الْخَامِسُ، اَلدَّرْسُ السَّادِسُ، اَلدَّرْسُ الثَّامِنِ", "اَلدَّرْسُ الْخَامِسُ، اَلدَّرْسُ السَّادِسُ، اَلدَّرْسُ الثَّامِنُ", "اَلدَّرْسُ الْخَامِسُ، اَلدَّرْسُ السَّادِسُ، اَلدَّرْسُ الثَّانِيَ"], ans: 1 },
+        { id: 62, q: "«Бухоро шаҳрида кўп мадрасалар топилади». - Араб тилида қандай бўлади?", opts: ["فِي بَلْدَةِ بُخَارَى تُوجَدُ مَدَارِسُ كَثِيرَةٍ", "فِي بَلْدَةِ بُخَارَى تُوجَدُ مَدَارِسُ كَثِيرَةٌ", "فِي بَلْدَةِ بُخَارَى تُوجَدُ مَدَارِسٌ كَثِيرَةٌ"], ans: 1 },
+        { id: 63, q: "Ушбу сўзнинг кўплиги «اِبْنٌ»", opts: ["بَوَّابَةٌ", "بَنَّاءٌ", "أَبْنَاءٌ"], ans: 2 },
+        { id: 64, q: "«Ўқитувчилар (مُعَلِّمُونَ) синфларидан чиқишди». Араб тилида қандай бўлади?", opts: ["اَلْمُعَلِّمُونَ خَرَجُوا مِنْ فَصْلِهِمْ", "اَلْمُعَلِّمُونَ يَخْرُجُونَ مِنْ فُصُولِهِمْ", "اَلْمُعَلِّمُونَ خَرَجُوا مِنْ فُصُولِهِمْ"], ans: 2 },
+        { id: 65, q: "«Ҳурмат қил» араб тилида нима бўлади?", opts: ["اِحْتِرَامٌ", "اِحْتَرَمَ", "اِحْتَرِمْ"], ans: 2 },
+        { id: 66, q: "«Онам овқат пиширяптилар» араб тилида нима бўлади?", opts: ["أُمِّي يَطْبُخُ طَبِيخًا", "أُمِّي تَطْبُخُ طَبِيخًا", "أُمِّي تَطْبُخُ طَبِيخٌ"], ans: 1 },
+        { id: 67, q: "«هَلْ بِعْتُمْ فَرَسِكُمْ أَيُّهَا الْأَوْلاَدُ؟ - نَعَمْ بِعْنَ» – Хато келтирилган сўз(лар)ни топинг.", opts: ["نَعَمْ ، بِعْتُمْ", "فَرَسِكُمْ ، بِعْنَ", "أَيُّهَا، هَلْ"], ans: 1 },
+        { id: 68, q: "«Муаллим айтди: «Эй Фарид, овқатни пишир ва ўнга бурил.». Араб тилида қандай бўлади?", opts: ["قَالَ الْمُعَلِّمُ: «اُطْبُخِ الطَّبِيخَ وَالْتَفِتِ يَمِينًا يَا فَرِيدُ»", "قَالَ الْمُعَلِّمَ: «اُطْبُخِ الطَّبِيخَ وَالْتَفِتْ يَمِينًا يَا فَرِيدُ»", "قَالَ الْمُعَلِّمُ: «اُطْبُخِ الطَّبِيخَ وَالْتَفِتْ يَمِينًا يَا فَرِيدُ»"], ans: 2 },
+        { id: 69, q: "«Китобни жавонга қўй» араб тилида нима бўлади?", opts: ["يَضَعُ الْكِتَابَ فِي الْخِزَانَةِ", "دَعِ الْكِتَابَ فِي الْخِزَانَةِ", "ضَعِ الْكِتَابَ فِي الْخِزَانَةِ"], ans: 2 },
+        { id: 70, q: "«Биз дарсдан кейин келдик» - арабчадаги таржимасини топинг.", opts: ["نَحْنُ جَاءَ بَعْدَ الدَّرْس", "نَحْنُ جِئْنَا بَعْدَ الدَّرْسِ", "نَحْنُ نَجِيءُ بَعْدَ الدَّرْس"], ans: 1 },
+        { id: 71, q: "«Самарқанд шаҳрига келдик». - Араб тилида қандай бўлади?", opts: ["جِئْنَا إِلَى بَلْدَةِ سَمَرْقَد", "جِئْنَا إِلَى بَلْدَةِ سَمَرْقَنْدَ", "جِئْنَا إِلَى بَلْدَةَ سَمَرْقَنْدَ"], ans: 1 },
+        { id: 72, q: "Ушбу сўзнинг кўплиги «كَلْبٌ»", opts: ["كَلْبَةٌ", "كَلاَبٌ", "كِلَابٌ"], ans: 2 },
+        { id: 73, q: "«Қачон келдинг?» араб тилида қандай бўлади?", opts: ["مَتَى جِئْتَ", "مَتَى تَجِيءُ", "مَتَى ذَهَبْتَ"], ans: 0 },
+        { id: 74, q: "«Биз дарсдан кейин бозорга кетдик» - арабчадаги таржимасини топинг.", opts: ["نَحْنُ ذَهَبْنَا إِلَى السُّوقِ بَعْدَ الدَّرْسَ", "نَحْنُ ذَهَبْنَا إِلَى السُّوقِ بَعْدَ الدَّرْسِ", "نَحْنُ أَذْهَبُ إِلَى السُّوقِ بَعْدَ الدَّرْسِ"], ans: 1 },
+        { id: 75, q: "«هَلْ قَرأْتُمْ دُرُوسُكُمْ أَيُّهَا التَّلامِذَةُ ؟ - نَعَمْ قَرَأْتُ» – Хато келтирилган сўз(лар)ни топинг.", opts: ["نَعَمْ ، قَرَأْتُ", "دُرُوسُكُمْ ، قَرَأْتُ", "أَيُّهَا، هَلْ"], ans: 1 },
+        { id: 76, q: "Хато ёзилган гапни топинг!", opts: ["هَلْ بَاعَ أَبُكَ بَقَرَتَهُ", "الْبَنَاتُ ذَهَبْنَ", "أَنْتُمْ قَرَأْتُمُ الدَّرْسَ"], ans: 0 },
+        { id: 77, q: "«Ўтмас пичоқ қаерда?» - арабчада қандай бўлади?", opts: ["أَيْنَ السِّكِّينُ الْكَهُامُ؟", "أَيْنَ السِّكِّينُ الْكَهَامُ؟", "أَيْنَ السِّكِّينِ الْكَهَامِ؟"], ans: 1 },
+        { id: 78, q: "«فَتَحْنَا الْبَابَ الْكَبِيرُ» – Хато келтирилган сўз(лар)ни топинг.", opts: ["الْكَبِيرُ", "البَابَ", "الْبَابَ ، الْكَبِيرُ"], ans: 0 },
+        { id: 79, q: "«Кичкина пиёла билан чой ичдим» араб тилида қандай бўлади?", opts: ["شَرِبْتَ الشَّايَ بِالْفِنْجَانِ الصَّغِيرِ", "شَرِبْتُ الشَّايَ بِالْفِنْجَانِ الصَّغِيرِ", "شَرِبْتُ الشَّايَ بِالْفِنْجَانِ الصَّغِيرُ"], ans: 1 },
+        { id: 80, q: "Ушбу сўзнинг кўплиги «كَبِيرٌ»", opts: ["كَبِيرَاتٌ", "كُبِرٌ", "كِبَارٌ"], ans: 2 },
+        { id: 81, q: "«Менинг сочиғим» араб тилида нима бўлади?", opts: ["مِنْشَفَتِي", "مِنْشَفَتِك", "مِنْشَفَتِه"], ans: 0 },
+        { id: 82, q: "«صَلَّيْتُ الظُّهْرَ الْيَوْمَ فِي الْمَسْجِدِ الْكَبِيرِ» – ўзбекчада нима бўлади?", opts: ["Бугун пешинни катта масжидда ўқидим", "Пешинни катта масжидда ўқидим", "Бугун пешинни катта масжидда ўқидик"], ans: 0 },
+        { id: 83, q: "Ушбу гапни таржимаси ни топинг: أَنَا أَدْخُلُ فَصْلِي", opts: ["Сен синфингга киряпсан.", "Мен синфимга киряпман.", "Мен синфга кирдим."], ans: 1 },
+        { id: 84, q: "Хато келтирилган гапни топинг.", opts: ["فَرَسِي يَرْكُضُ", "اَلتِّلْمِيذُ يَقْرَأُ دَرْسَهُ", "خُذْ هَذَا الْقَلَمِ يَا أَخِي"], ans: 2 },
+        { id: 85, q: "Ушбу сўзнинг кўплиги «طِفْلٌ»", opts: ["طِفْلَةٌ", "أَطْفَلٌ", "أَطْفَالٌ"], ans: 2 },
+        { id: 86, q: "«Отимга минаман кейин дўстим Салимникига кетаман» - арабчадаги таржимасини топинг.", opts: ["أَرْكَبُ حِصَنِي فَأَذْهَبُ إِلَى صَدِيقِي سَلِيمٍ", "أَرْكَبُ حِصَانِي فَأَذْهَبُ إِلَى صَدِيقِي سَلِيمٍ", "أَرْكَبُ حِصَانِي وَأَذْهَبُ إِلَى صَدِيقِي سَلِيمٍ"], ans: 1 },
+        { id: 87, q: "«Эрта ухлаб, эрта тур» арабчада қандай бўлади?", opts: ["نَمْ بَاكِرً وَقُمْ بَاكِرًا", "نَمْ بَاكِرًا وَقُمْ بَاكِرًا", "نَمْ بَاكِرً وَقُمْ بَاكِرً"], ans: 1 },
+        { id: 88, q: "«Пиёла, от, пичоқ, ҳам» – арабчада қандай бўлади?", opts: ["فِنْجَانٌ ، فَرَسٌ ، سَكِّيْنٌ ، أَيْضًا", "فِنْجَانٌ ، حِمَارٌ، سِكِّيْنٌ ، أَيْضًاَ", "فِنْجَانٌ ، فَرَسٌ ، سِكِّيْنٌ ، أَيْضًا"], ans: 2 },
+        { id: 89, q: "«Чиройли» араб тилида нима бўлади?", opts: ["جَمِلٌ", "قَبِيحٌ", "جَمِيلٌ"], ans: 2 },
+        { id: 90, q: "«Мен уни кўп яхши кўраман». Арабчада қандай бўлади?", opts: ["أَنَا أُحِبُّهُ كَثِيرًا", "أَنَا أُحِبُّهُ كَثِيرٌ", "أَنَا أُحِبُّ كَثِيرًا"], ans: 0 },
+        { id: 91, q: "«قَطَعْتُ الْخَشَبُ بِالْمِنْشَارِ الْكَبِيرَ» – Хато келтирилган сўз(лар)ни топинг.", opts: ["الخَشَبُ ، الْكَبِيرَ", "قَطَعْتُ", "بِالْمِنْشَارِ ، الكَبِيرَ"], ans: 0 },
+        { id: 92, q: "Ушбу сўзнинг кўплиги «قُفْلٌ»", opts: ["قِفْلَةٌ", "قُفُلُةٌ", "أَقْفَالٌ"], ans: 2 },
+        { id: 93, q: "«Аччиқ» кўплик шакли қандай бўлади?", opts: ["مَرَّةٌ", "مِرَارٌ", "أَمْرَارٌ"], ans: 1 },
+        { id: 94, q: "«أَنَا أَيْضًا أُحِبُّهُ» – ўзбекчада нима бўлади?", opts: ["Мен ҳам уни яхши кўраман.", "Мен уни яхши кўраман.", "Мен ҳам яхши кўраман."], ans: 0 },
+        { id: 95, q: "Хато келтирилган гапни топинг.", opts: ["فَرَسِي يَرْكُضُ", "اَلتِّلْمِيذُ يَقْرَأُ دَرْسَهُ", "مَنْ جَاءَ إِلَيْكَ يَا صَابِرٌ"], ans: 2 },
+        { id: 96, q: "«Бу Салимнинг узуми» гапини таржимасини топинг.", opts: ["هَذِهِ عِنَبُ سَلِيمٍ", "هَذَا عِنَبُ سَلِيمٌ", "هَذَا عِنَبُ سَلِيمٍ"], ans: 2 },
+        { id: 97, q: "«Бир кунда йигирма тўрт соат бор» - арабчадаги таржимасини топинг.", opts: ["في اليومِ أَربعٌ وَعِشرُونَ سَاعَةً", "في اليومِ أَربعٍ وَعِشرُونَ سَاعَةً", "في اليومِ أَربعٌ َعِشرُونَ سَاعَةِ"], ans: 0 },
+        { id: 98, q: "Йил ойларининг тўғри кетма-кетлигини топинг.", opts: ["ربيعُ الأوَّل ، ربيع الآخر ، جمادى الآخرة", "شعبان ، رمضان ، شوَّال", "المحرَّمُ ، رَجَب ، ذو الحجة"], ans: 1 },
+        { id: 99, q: "Ушбу гапнинг маъноси. “هَاتِ الْمِمْلَحَةَ يَا بِنْتِي", opts: ["Эй ўғлим, туздонни келтир.", "Эй қизим, туздонни келтир.", "Эй қизим, туздонни ол."], ans: 1 },
+        { id: 100, q: "Ушбу гапни таржимаси ни топинг: فِي النهار نَشْتَغِلُ وَفِي اللَّيْلِ نَنَامُ", opts: ["Кундузи ишлаймиз ва кечаси ухлаймиз.", "Кундузида ухлаймиз ва кечасида ишлаймиз", "Кундузи ишладик ва кечаси ухлаймиз."], ans: 0 }
+      ];
+
+      // Safe storage wrapper (never crashes in iOS Safari Private Browsing or sandboxed iframes)
+      var memoryStore = {};
+      var STORAGE_KEY = "arab_tili_trenajyor_v1";
+      var safeStorage = {
+        get: function (key) {
+          try {
+            return window.localStorage ? window.localStorage.getItem(key) : (memoryStore[key] || null);
+          } catch (e) {
+            return memoryStore[key] || null;
+          }
+        },
+        set: function (key, val) {
+          memoryStore[key] = val;
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(key, val);
+            }
+          } catch (e) {
+            // Fallback silently to memoryStore
+          }
+        }
+      };
+
+      var LETTERS = ["А", "Б", "В"];
+      var state = {
+        theme: "light",
+        mode: "practice", // "practice" | "exam"
+        range: "all",     // "all" | "1-25" | "26-50" | "51-75" | "76-100" | "mistakes"
+        shuffleQuestions: false,
+        shuffleOptions: false,
+        autoNext: false,
+        currentIndex: 0,
+        answers: {},      // { [id]: originalOptIdx }
+        examSubmitted: false,
+        showSummary: false
+      };
+
+      var activeIds = [];
+      var optOrder = {};
+      var autoTimer = null;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      var els = {
+        html: document.documentElement,
+        themeBtn: $("themeBtn"),
+        toggleMapBtn: $("toggleMapBtn"),
+        toggleSettingsBtn: $("toggleSettingsBtn"),
+        settingsDrawer: $("settingsDrawer"),
+        modePracticeBtn: $("modePracticeBtn"),
+        modeExamBtn: $("modeExamBtn"),
+        rangeSelect: $("rangeSelect"),
+        shuffleQuestionsChk: $("shuffleQuestionsChk"),
+        shuffleOptionsChk: $("shuffleOptionsChk"),
+        autoNextChk: $("autoNextChk"),
+        openResetModalBtn: $("openResetModalBtn"),
+        modeBadge: $("modeBadge"),
+        rangeBadge: $("rangeBadge"),
+        stepBadge: $("stepBadge"),
+        statCorrect: $("statCorrect"),
+        statWrong: $("statWrong"),
+        statRemaining: $("statRemaining"),
+        progressFill: $("progressFill"),
+        mapPanel: $("mapPanel"),
+        closeMapBtn: $("closeMapBtn"),
+        mapGrid: $("mapGrid"),
+        emptyCard: $("emptyCard"),
+        backAllBtn: $("backAllBtn"),
+        summaryCard: $("summaryCard"),
+        summaryTitle: $("summaryTitle"),
+        sumOk: $("sumOk"),
+        sumErr: $("sumErr"),
+        sumSkip: $("sumSkip"),
+        reviewExamBtn: $("reviewExamBtn"),
+        restartExamBtn: $("restartExamBtn"),
+        reviewList: $("reviewList"),
+        questionCard: $("questionCard"),
+        qNumBadge: $("qNumBadge"),
+        qStatusText: $("qStatusText"),
+        qTitle: $("qTitle"),
+        optionsContainer: $("optionsContainer"),
+        feedbackBox: $("feedbackBox"),
+        navRow: $("navRow"),
+        prevBtn: $("prevBtn"),
+        finishExamBtn: $("finishExamBtn"),
+        nextBtn: $("nextBtn"),
+        resetModal: $("resetModal"),
+        cancelResetBtn: $("cancelResetBtn"),
+        confirmResetBtn: $("confirmResetBtn")
+      };
+
+      // Format text so Arabic Unicode spans get crisp Arabic font + dir="auto"
+      function formatText(str) {
+        var safe = String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        return safe.replace(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF،؟]+)*)/g, '<span class="ar" dir="auto">$1</span>');
+      }
+
+      function loadState() {
+        var raw = safeStorage.get(STORAGE_KEY);
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            for (var k in parsed) {
+              if (Object.prototype.hasOwnProperty.call(state, k)) {
+                state[k] = parsed[k];
+              }
+            }
+          } catch (e) {}
+        } else {
+          try {
+            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+              state.theme = "dark";
+            }
+          } catch (e) {}
+        }
+      }
+
+      function saveState() {
+        try {
+          safeStorage.set(STORAGE_KEY, JSON.stringify({
+            theme: state.theme,
+            mode: state.mode,
+            range: state.range,
+            shuffleQuestions: state.shuffleQuestions,
+            shuffleOptions: state.shuffleOptions,
+            autoNext: state.autoNext,
+            currentIndex: state.currentIndex,
+            answers: state.answers,
+            examSubmitted: state.examSubmitted
+          }));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        if (state.theme === "dark") {
+          els.html.classList.add("dark");
+          els.themeBtn.textContent = "☀️";
+        } else {
+          els.html.classList.remove("dark");
+          els.themeBtn.textContent = "🌙";
+        }
+      }
+
+      function shuffle(list) {
+        var a = list.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function rebuildOptionOrders() {
+        optOrder = {};
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          optOrder[q.id] = state.shuffleOptions ? shuffle([0, 1, 2]) : [0, 1, 2];
+        }
+      }
+
+      function rebuildActiveIds(keepId) {
+        var ids = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          var include = true;
+          if (state.range === "1-25") include = q.id >= 1 && q.id <= 25;
+          else if (state.range === "26-50") include = q.id >= 26 && q.id <= 50;
+          else if (state.range === "51-75") include = q.id >= 51 && q.id <= 75;
+          else if (state.range === "76-100") include = q.id >= 76 && q.id <= 100;
+          else if (state.range === "mistakes") {
+            var u = state.answers[q.id];
+            include = (u !== undefined && u !== q.ans);
+          }
+          if (include) ids.push(q.id);
+        }
+
+        if (state.shuffleQuestions) {
+          ids = shuffle(ids);
+        }
+        activeIds = ids;
+
+        if (keepId !== undefined && keepId !== null) {
+          var pos = activeIds.indexOf(keepId);
+          state.currentIndex = pos >= 0 ? pos : 0;
+        } else if (state.currentIndex >= activeIds.length) {
+          state.currentIndex = Math.max(0, activeIds.length - 1);
+        }
+      }
+
+      function getTotalMistakes() {
+        var c = 0;
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          var u = state.answers[q.id];
+          if (u !== undefined && u !== q.ans) c++;
+        }
+        return c;
+      }
+
+      function syncControls() {
+        if (state.mode === "practice") {
+          els.modePracticeBtn.classList.add("active");
+          els.modeExamBtn.classList.remove("active");
+          els.modeBadge.textContent = "Mashq rejimi";
+          els.modeBadge.className = "badge accent";
+        } else {
+          els.modeExamBtn.classList.add("active");
+          els.modePracticeBtn.classList.remove("active");
+          els.modeBadge.textContent = state.examSubmitted ? "Imtihon (Tahlil)" : "Imtihon rejimi";
+          els.modeBadge.className = "badge warn";
+        }
+
+        els.rangeSelect.value = state.range;
+        var names = {
+          "all": "Barchasi (1–100)",
+          "1-25": "1–25 savollar",
+          "26-50": "26–50 savollar",
+          "51-75": "51–75 savollar",
+          "76-100": "76–100 savollar",
+          "mistakes": "Xatolar"
+        };
+        els.rangeBadge.textContent = names[state.range] || "Barchasi (1–100)";
+
+        var mistakeOpt = els.rangeSelect.querySelector('option[value="mistakes"]');
+        if (mistakeOpt) {
+          mistakeOpt.textContent = "Xatolar (" + getTotalMistakes() + ")";
+        }
+
+        els.shuffleQuestionsChk.checked = state.shuffleQuestions;
+        els.shuffleOptionsChk.checked = state.shuffleOptions;
+        els.autoNextChk.checked = state.autoNext;
+      }
+
+      function computeStats() {
+        var ok = 0;
+        var err = 0;
+        var ansCount = 0;
+        for (var i = 0; i < activeIds.length; i++) {
+          var id = activeIds[i];
+          var q = QUESTIONS[id - 1];
+          var u = state.answers[id];
+          if (u !== undefined) {
+            ansCount++;
+            if (u === q.ans) ok++;
+            else err++;
+          }
+        }
+        return {
+          total: activeIds.length,
+          answered: ansCount,
+          ok: ok,
+          err: err,
+          remaining: activeIds.length - ansCount
+        };
+      }
+
+      function renderMap() {
+        if (els.mapPanel.classList.contains("hidden")) return;
+        els.mapGrid.innerHTML = "";
+        var list = activeIds.length > 0 ? activeIds : QUESTIONS.map(function (x) { return x.id; });
+
+        for (var i = 0; i < list.length; i++) {
+          (function (idx, id) {
+            var q = QUESTIONS[id - 1];
+            var u = state.answers[id];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = id;
+            var cls = "map-cell";
+
+            if (u !== undefined) {
+              if (state.mode === "exam" && !state.examSubmitted) cls += " ans";
+              else if (u === q.ans) cls += " ok";
+              else cls += " err";
+            }
+            if (activeIds[state.currentIndex] === id) {
+              cls += " current";
+            }
+            btn.className = cls;
+
+            btn.addEventListener("click", function () {
+              if (activeIds.length > 0) {
+                state.currentIndex = idx;
+                state.showSummary = false;
+                saveState();
+                render();
+              }
+            });
+            els.mapGrid.appendChild(btn);
+          })(i, list[i]);
+        }
+      }
+
+      function renderSummary() {
+        var st = computeStats();
+        var pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
+        els.summaryTitle.textContent = st.ok + " / " + st.total + " (" + pct + "%)";
+        els.sumOk.textContent = st.ok;
+        els.sumErr.textContent = st.err;
+        els.sumSkip.textContent = st.remaining;
+
+        els.reviewList.innerHTML = "";
+        var hasMissed = false;
+        for (var i = 0; i < activeIds.length; i++) {
+          (function (idx, id) {
+            var q = QUESTIONS[id - 1];
+            var u = state.answers[id];
+            if (u === q.ans) return;
+            hasMissed = true;
+
+            var div = document.createElement("div");
+            div.className = "review-item";
+            var userTxt = u !== undefined
+              ? '<span style="color:var(--danger);font-weight:600">' + formatText(q.opts[u]) + '</span>'
+              : '<span style="color:var(--text-muted);font-style:italic">Belgilanmagan</span>';
+
+            div.innerHTML =
+              '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">' +
+                '<strong>' + q.id + '-savol</strong>' +
+                '<button type="button" style="border:none;background:none;color:var(--accent);font-weight:700;cursor:pointer;">Ko‘rish →</button>' +
+              '</div>' +
+              '<div style="margin-bottom:6px;">' + formatText(q.q) + '</div>' +
+              '<div>Sizning javob: ' + userTxt + '</div>' +
+              '<div>To‘g‘ri javob: <span style="color:var(--accent);font-weight:700">' + formatText(q.opts[q.ans]) + '</span></div>';
+
+            div.querySelector("button").addEventListener("click", function () {
+              state.showSummary = false;
+              state.currentIndex = idx;
+              render();
+            });
+            els.reviewList.appendChild(div);
+          })(i, activeIds[i]);
+        }
+
+        if (!hasMissed) {
+          els.reviewList.innerHTML = '<div style="text-align:center;color:var(--accent);font-weight:600;padding:12px;">Barcha savollarga to‘g‘ri javob berdingiz!</div>';
+        }
+      }
+
+      function render() {
+        syncControls();
+        var st = computeStats();
+
+        if (activeIds.length === 0) {
+          els.stepBadge.textContent = "0 / 0";
+          els.progressFill.style.width = "0%";
+        } else {
+          els.stepBadge.textContent = (state.currentIndex + 1) + " / " + activeIds.length;
+          els.progressFill.style.width = Math.round(((state.currentIndex + 1) / activeIds.length) * 100) + "%";
+        }
+
+        if (state.mode === "exam" && !state.examSubmitted) {
+          els.statCorrect.textContent = "Belgilangan: " + st.answered;
+          els.statWrong.textContent = "";
+          els.statRemaining.textContent = "Qoldi: " + st.remaining;
+        } else {
+          els.statCorrect.textContent = "To‘g‘ri: " + st.ok;
+          els.statWrong.textContent = "Xato: " + st.err;
+          els.statRemaining.textContent = "Qoldi: " + st.remaining;
+        }
+
+        renderMap();
+
+        if (activeIds.length === 0) {
+          els.emptyCard.classList.remove("hidden");
+          els.questionCard.classList.add("hidden");
+          els.summaryCard.classList.add("hidden");
+          els.navRow.classList.add("hidden");
+          return;
+        }
+
+        if (state.mode === "exam" && state.examSubmitted && state.showSummary) {
+          els.emptyCard.classList.add("hidden");
+          els.questionCard.classList.add("hidden");
+          els.navRow.classList.add("hidden");
+          els.summaryCard.classList.remove("hidden");
+          renderSummary();
+          return;
+        }
+
+        els.emptyCard.classList.add("hidden");
+        els.summaryCard.classList.add("hidden");
+        els.questionCard.classList.remove("hidden");
+        els.navRow.classList.remove("hidden");
+
+        var qId = activeIds[state.currentIndex];
+        var question = QUESTIONS[qId - 1];
+        var userAns = state.answers[qId];
+        var revealed = (state.mode === "practice" && userAns !== undefined) || (state.mode === "exam" && state.examSubmitted);
+
+        els.qNumBadge.textContent = question.id + "-savol";
+        if (revealed) {
+          if (userAns === undefined) {
+            els.qStatusText.textContent = "Belgilanmagan";
+            els.qStatusText.style.color = "var(--text-muted)";
+          } else if (userAns === question.ans) {
+            els.qStatusText.textContent = "To‘g‘ri ✓";
+            els.qStatusText.style.color = "var(--accent)";
+          } else {
+            els.qStatusText.textContent = "Xato ✕";
+            els.qStatusText.style.color = "var(--danger)";
+          }
+        } else if (userAns !== undefined) {
+          els.qStatusText.textContent = "Belgilangan";
+          els.qStatusText.style.color = "var(--warn)";
+        } else {
+          els.qStatusText.textContent = "";
+        }
+
+        els.qTitle.innerHTML = formatText(question.q);
+
+        var order = optOrder[qId] || [0, 1, 2];
+        els.optionsContainer.innerHTML = "";
+
+        for (var i = 0; i < order.length; i++) {
+          (function (displayIdx, origIdx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("role", "radio");
+            btn.setAttribute("aria-checked", userAns === origIdx ? "true" : "false");
+
+            var cls = "opt-btn";
+            var mark = "";
+
+            if (!revealed) {
+              if (userAns === origIdx) cls += " selected-exam";
+            } else {
+              cls += " locked";
+              if (origIdx === question.ans) {
+                cls += " correct";
+                mark = "✓";
+              } else if (userAns === origIdx) {
+                cls += " wrong";
+                mark = "✕";
+              } else {
+                cls += " dimmed";
+              }
+            }
+
+            btn.className = cls;
+            btn.innerHTML =
+              '<span class="opt-letter">' + LETTERS[displayIdx] + '</span>' +
+              '<span class="opt-body">' + formatText(question.opts[origIdx]) + '</span>' +
+              (mark ? '<span class="opt-mark">' + mark + '</span>' : '');
+
+            btn.addEventListener("click", function () {
+              selectOption(origIdx);
+            });
+            els.optionsContainer.appendChild(btn);
+          })(i, order[i]);
+        }
+
+        if (revealed) {
+          els.feedbackBox.classList.remove("hidden");
+          var correctDispIdx = order.indexOf(question.ans);
+          var correctLetter = LETTERS[correctDispIdx];
+          if (userAns === question.ans) {
+            els.feedbackBox.className = "feedback ok";
+            els.feedbackBox.innerHTML = "<strong>Barakalla!</strong> Javobingiz to‘g‘ri.";
+          } else {
+            els.feedbackBox.className = "feedback err";
+            els.feedbackBox.innerHTML = "<strong>To‘g‘ri javob (" + correctLetter + "):</strong> " + formatText(question.opts[question.ans]);
+          }
+        } else {
+          els.feedbackBox.classList.add("hidden");
+        }
+
+        els.prevBtn.disabled = state.currentIndex === 0;
+        els.nextBtn.disabled = state.currentIndex >= activeIds.length - 1;
+
+        if (state.mode === "exam") {
+          els.finishExamBtn.classList.remove("hidden");
+          els.finishExamBtn.textContent = state.examSubmitted ? "Natijalar" : "Imtihonni yakunlash";
+        } else {
+          els.finishExamBtn.classList.add("hidden");
+        }
+      }
+
+      function selectOption(origIdx) {
+        if (activeIds.length === 0) return;
+        var qId = activeIds[state.currentIndex];
+        var q = QUESTIONS[qId - 1];
+
+        if (state.mode === "practice" && state.answers[qId] !== undefined) return;
+        if (state.mode === "exam" && state.examSubmitted) return;
+
+        state.answers[qId] = origIdx;
+        saveState();
+        render();
+
+        if (state.mode === "practice" && state.autoNext && origIdx === q.ans) {
+          if (autoTimer) clearTimeout(autoTimer);
+          autoTimer = setTimeout(function () {
+            if (state.currentIndex < activeIds.length - 1) {
+              state.currentIndex++;
+              saveState();
+              render();
+            }
+          }, 600);
+        }
+      }
+
+      // Event Bindings
+      els.themeBtn.addEventListener("click", function () {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      els.toggleSettingsBtn.addEventListener("click", function () {
+        els.settingsDrawer.classList.toggle("hidden");
+      });
+
+      els.toggleMapBtn.addEventListener("click", function () {
+        els.mapPanel.classList.toggle("hidden");
+        renderMap();
+      });
+
+      els.closeMapBtn.addEventListener("click", function () {
+        els.mapPanel.classList.add("hidden");
+      });
+
+      els.modePracticeBtn.addEventListener("click", function () {
+        if (state.mode === "practice") return;
+        state.mode = "practice";
+        state.showSummary = false;
+        saveState();
+        render();
+      });
+
+      els.modeExamBtn.addEventListener("click", function () {
+        if (state.mode === "exam") return;
+        state.mode = "exam";
+        state.showSummary = false;
+        saveState();
+        render();
+      });
+
+      els.rangeSelect.addEventListener("change", function (e) {
+        state.range = e.target.value;
+        state.currentIndex = 0;
+        state.showSummary = false;
+        rebuildActiveIds();
+        saveState();
+        render();
+      });
+
+      els.backAllBtn.addEventListener("click", function () {
+        state.range = "all";
+        state.currentIndex = 0;
+        rebuildActiveIds();
+        saveState();
+        render();
+      });
+
+      els.shuffleQuestionsChk.addEventListener("change", function (e) {
+        var curId = activeIds[state.currentIndex] || null;
+        state.shuffleQuestions = e.target.checked;
+        rebuildActiveIds(curId);
+        saveState();
+        render();
+      });
+
+      els.shuffleOptionsChk.addEventListener("change", function (e) {
+        state.shuffleOptions = e.target.checked;
+        rebuildOptionOrders();
+        saveState();
+        render();
+      });
+
+      els.autoNextChk.addEventListener("change", function (e) {
+        state.autoNext = e.target.checked;
+        saveState();
+      });
+
+      els.prevBtn.addEventListener("click", function () {
+        if (autoTimer) clearTimeout(autoTimer);
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveState();
+          render();
+        }
+      });
+
+      els.nextBtn.addEventListener("click", function () {
+        if (autoTimer) clearTimeout(autoTimer);
+        if (state.currentIndex < activeIds.length - 1) {
+          state.currentIndex++;
+          saveState();
+          render();
+        }
+      });
+
+      els.finishExamBtn.addEventListener("click", function () {
+        state.examSubmitted = true;
+        state.showSummary = true;
+        saveState();
+        render();
+      });
+
+      els.reviewExamBtn.addEventListener("click", function () {
+        state.showSummary = false;
+        state.currentIndex = 0;
+        render();
+      });
+
+      els.restartExamBtn.addEventListener("click", function () {
+        state.answers = {};
+        state.examSubmitted = false;
+        state.showSummary = false;
+        state.currentIndex = 0;
+        rebuildOptionOrders();
+        rebuildActiveIds();
+        saveState();
+        render();
+      });
+
+      els.openResetModalBtn.addEventListener("click", function () {
+        els.resetModal.classList.remove("hidden");
+      });
+
+      els.cancelResetBtn.addEventListener("click", function () {
+        els.resetModal.classList.add("hidden");
+      });
+
+      els.resetModal.addEventListener("click", function (e) {
+        if (e.target === els.resetModal) {
+          els.resetModal.classList.add("hidden");
+        }
+      });
+
+      els.confirmResetBtn.addEventListener("click", function () {
+        if (autoTimer) clearTimeout(autoTimer);
+        state.answers = {};
+        state.examSubmitted = false;
+        state.showSummary = false;
+        state.currentIndex = 0;
+        if (state.range === "mistakes") state.range = "all";
+        rebuildOptionOrders();
+        rebuildActiveIds();
+        saveState();
+        render();
+        els.resetModal.classList.add("hidden");
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (e) {
+        if (!els.resetModal.classList.contains("hidden")) {
+          if (e.key === "Escape") els.resetModal.classList.add("hidden");
+          return;
+        }
+        var tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+        var key = e.key.toLowerCase();
+        var qId = activeIds[state.currentIndex];
+        var order = optOrder[qId] || [0, 1, 2];
+
+        if (key === "1" || key === "a" || key === "а") {
+          e.preventDefault();
+          selectOption(order[0]);
+        } else if (key === "2" || key === "b" || key === "б") {
+          e.preventDefault();
+          selectOption(order[1]);
+        } else if (key === "3" || key === "c" || key === "в") {
+          e.preventDefault();
+          selectOption(order[2]);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          els.prevBtn.click();
+        } else if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+          if (tag === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+          e.preventDefault();
+          els.nextBtn.click();
+        }
+      });
+
+      // Init
+      loadState();
+      applyTheme();
+      rebuildOptionOrders();
+      rebuildActiveIds();
+      render();
+    })();
+  </script>
+</body>
+</html>
